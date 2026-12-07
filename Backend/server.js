@@ -32,7 +32,7 @@ function validateNumber(number) {
 
     return {
             valid: true,
-            message:parsedNumber
+            value: parsedNumber
     }
 }
 
@@ -41,7 +41,7 @@ function generateSegitiga(number) {
     const result = [];
 
     for(let i=0; i<digits.length; i++){
-        const row = digits[1] + "0".repeat(i+1);
+        const row = digits[i] + "0".repeat(digits.length - i - 1);
 
         result.push(row)
     }
@@ -53,7 +53,7 @@ function generateBilanganGanjil(number) {
    
     const result = [];
 
-    for(let i=0; i<=number; i +=2){
+    for(let i=1; i<=number; i +=2){
 
         result.push(i)
     }
@@ -118,7 +118,7 @@ app.post("/api/segitiga", (req, res) => {
 
     }
 
-    const result = generateSegitiga(req.body.number);
+    const result = generateSegitiga(validation.value);
 
     res.json({
         success: true,

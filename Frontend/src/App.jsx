@@ -31,7 +31,7 @@ function App() {
     return true
   }
 
-  const handleGenerate = async () => {
+  const handleGenerate = async (type) => {
     if (!validateNumber()) {
       setResult([])
       setMessage("")
@@ -42,10 +42,11 @@ function App() {
     setLoading(true)
     setError("")
     setResult([])
+    setMessage("")
 
     try {
       const res = await fetch(
-        "http:localhost:3000/api/validate", {
+        `http://localhost:3000/api/${type}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -63,7 +64,8 @@ function App() {
         
       }
 
-      setResult(data.message + "Nilai : " + data.data)
+      setResult(data.data)
+      setMessage(`Berhasil menghasilkan ${type}`)
     } catch (error) {
       setError(error.message || "Terjadi kesalahan")
     } finally {
@@ -78,7 +80,8 @@ function App() {
          onChange={(e) => {
           setNumber(e.target.value);
           setError("");
-          setResult([])
+          setResult([]);
+          setMessage("")
          }}  
         />
       </div>
@@ -86,9 +89,9 @@ function App() {
       {error && <p>{error}</p>}
 
       <div className="button-group">
-        <button onClick={handleGenerate("segitiga")} disabled={loading}>Generate Segitiga</button>
-        <button onClick={handleGenerate("ganjil")} disabled={loading}>Generate Bilangan Ganjil</button>
-        <button onClick={handleGenerate("prima")} disabled={loading}>Generate Bilangan Prima</button>
+        <button onClick={() => handleGenerate("segitiga")} disabled={loading}>Generate Segitiga</button>
+        <button onClick={() => handleGenerate("ganjil")} disabled={loading}>Generate Bilangan Ganjil</button>
+        <button onClick={() => handleGenerate("prima")} disabled={loading}>Generate Bilangan Prima</button>
       </div>
 
       <div className='result'>
